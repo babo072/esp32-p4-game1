@@ -1,0 +1,40 @@
+# ESP-IDF Build artifacts
+build/
+sdkconfig
+sdkconfig.old
+.config
+.config.old
+
+# Dependencies
+dependencies.lock
+managed_components/
+
+# SquareLine Studio
+**/squareline/backup/**
+**/squareline/autosave/**
+
+# LVGL component (managed by ESP-IDF)
+components/lvgl/**
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Backup files
+*.bak
+*.orig
+*.swp
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+*.log
