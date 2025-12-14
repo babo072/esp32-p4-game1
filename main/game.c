@@ -453,9 +453,23 @@ static void on_btn_menu(lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     if (code == LV_EVENT_CLICKED) {
-        lv_timer_del(game_timer);
-        if (screen_obj) lv_obj_del(screen_obj);
+        // Stop game timer if still running
+        if (game_timer) {
+            lv_timer_del(game_timer);
+            game_timer = NULL;
+        }
+
+        // Save screen object reference
+        lv_obj_t *old_screen = screen_obj;
+        screen_obj = NULL;
+
+        // Start menu first (creates new screen)
         menu_start();
+
+        // Then delete old screen
+        if (old_screen) {
+            lv_obj_del(old_screen);
+        }
     }
 }
 
@@ -494,6 +508,7 @@ static void game_over(void)
     ESP_LOGI(TAG, "Game Over - Score: %d, Lines: %d", score, lines_cleared);
     game_over_flag = true;
     lv_timer_del(game_timer);
+    game_timer = NULL;
 
     lv_obj_t *over = lv_obj_create(screen_obj);
     lv_obj_set_size(over, disp_w * 0.85, disp_h * 0.35);
@@ -517,18 +532,33 @@ static void game_over(void)
     lv_obj_set_style_text_align(stats, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_center(stats);
 
-    lv_obj_t *btn = lv_btn_create(over);
-    lv_obj_set_size(btn, 140, 48);
-    lv_obj_align(btn, LV_ALIGN_BOTTOM_MID, 0, -16);
-    lv_obj_set_style_bg_color(btn, lv_color_hex(0x4ECCA3), 0);
-    lv_obj_set_style_radius(btn, 24, 0);
+    // Restart button
+    lv_obj_t *restart_btn = lv_btn_create(over);
+    lv_obj_set_size(restart_btn, 140, 48);
+    lv_obj_align(restart_btn, LV_ALIGN_BOTTOM_LEFT, 20, -16);
+    lv_obj_set_style_bg_color(restart_btn, lv_color_hex(0x4ECCA3), 0);
+    lv_obj_set_style_radius(restart_btn, 24, 0);
 
-    lv_obj_t *btxt = lv_label_create(btn);
-    lv_label_set_text(btxt, "RESTART");
-    lv_obj_set_style_text_color(btxt, lv_color_hex(0x0F3460), 0);
-    lv_obj_center(btxt);
+    lv_obj_t *restart_txt = lv_label_create(restart_btn);
+    lv_label_set_text(restart_txt, "RESTART");
+    lv_obj_set_style_text_color(restart_txt, lv_color_hex(0x0F3460), 0);
+    lv_obj_center(restart_txt);
 
-    lv_obj_add_event_cb(btn, restart_cb, LV_EVENT_CLICKED, over);
+    lv_obj_add_event_cb(restart_btn, restart_cb, LV_EVENT_CLICKED, over);
+
+    // Menu button
+    lv_obj_t *menu_btn = lv_btn_create(over);
+    lv_obj_set_size(menu_btn, 140, 48);
+    lv_obj_align(menu_btn, LV_ALIGN_BOTTOM_RIGHT, -20, -16);
+    lv_obj_set_style_bg_color(menu_btn, lv_color_hex(0x9D84B7), 0);
+    lv_obj_set_style_radius(menu_btn, 24, 0);
+
+    lv_obj_t *menu_txt = lv_label_create(menu_btn);
+    lv_label_set_text(menu_txt, "MENU");
+    lv_obj_set_style_text_color(menu_txt, lv_color_hex(0xFFFFFF), 0);
+    lv_obj_center(menu_txt);
+
+    lv_obj_add_event_cb(menu_btn, on_btn_menu, LV_EVENT_CLICKED, NULL);
 }
 
 // Start game

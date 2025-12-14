@@ -26,7 +26,9 @@ static void hexa_btn_cb(lv_event_t *e)
 
 void menu_start(void)
 {
-    menu_screen = lv_scr_act();
+    // Create new screen
+    menu_screen = lv_obj_create(NULL);
+    lv_scr_load(menu_screen);
 
     // Background color - dark gradient
     lv_obj_set_style_bg_color(menu_screen, lv_color_hex(0x1a1a2e), 0);
@@ -85,7 +87,7 @@ void menu_start(void)
     lv_obj_add_event_cb(hexa_btn, hexa_btn_cb, LV_EVENT_CLICKED, NULL);
 
     lv_obj_t *hexa_label = lv_label_create(hexa_btn);
-    lv_label_set_text(hexa_label, "FRUIT MATCH");
+    lv_label_set_text(hexa_label, "HEXA PUZZLE");
     lv_obj_set_style_text_font(hexa_label, &lv_font_montserrat_32, 0);
     lv_obj_set_style_text_color(hexa_label, lv_color_hex(0xFFFFFF), 0);
     lv_obj_center(hexa_label);
