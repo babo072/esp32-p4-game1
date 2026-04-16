@@ -1,6 +1,14 @@
 ## IDF Component Manager Manifest File
 dependencies:
-  espressif/esp_lcd_jd9165: "^1.0.1"
+  espressif/esp_lcd_jd9165:
+    version: "^1.0.1"
+    override_path: "../components/espressif__esp_lcd_jd9165"
+  espressif/esp32_p4_function_ev_board:
+    version: "*"
+    override_path: "../components/espressif__esp32_p4_function_ev_board"
+  espressif/esp_lcd_touch_gt911:
+    version: "^1"
+    override_path: "../components/espressif__esp_lcd_touch_gt911"
   lvgl/lvgl:
-    version: "8.4.*"
+    version: "9.2.*"
     public: true
